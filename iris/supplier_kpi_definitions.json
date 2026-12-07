@@ -1,0 +1,50 @@
+[
+  {
+    "name": "HolidayRushCommittedOnTimePercent",
+    "description": "Percent of due purchase orders received in full by the verifiable commitment in the snapshot",
+    "type": "DeepSee",
+    "baseObject": "SupplyShipment",
+    "status": "Active",
+    "deepseeKpiSpec": {
+      "namespace": "SC", "cube": "HolidayRushSupplierDelivery",
+      "kpiMeasure": "CommittedOnTimePct", "valueType": "raw",
+      "kpiDimensions": [{"name": "Supplier", "cubeDimension": "[Supplier].[H1].[SupplierId]"}]
+    }
+  },
+  {
+    "name": "HolidayRushRequestedOnTimePercent",
+    "description": "Percent of due purchase orders received in full by the requested delivery date",
+    "type": "DeepSee",
+    "baseObject": "SupplyShipment",
+    "status": "Active",
+    "deepseeKpiSpec": {
+      "namespace": "SC", "cube": "HolidayRushSupplierDelivery",
+      "kpiMeasure": "RequestedOnTimePct", "valueType": "raw",
+      "kpiDimensions": [{"name": "Supplier", "cubeDimension": "[Supplier].[H1].[SupplierId]"}]
+    }
+  },
+  {
+    "name": "HolidayRushCommittedDueOrders",
+    "description": "Due purchase orders with a verifiable commitment in the snapshot",
+    "type": "DeepSee",
+    "baseObject": "SupplyShipment",
+    "status": "Active",
+    "deepseeKpiSpec": {
+      "namespace": "SC", "cube": "HolidayRushSupplierDelivery",
+      "kpiMeasure": "CommittedDue", "valueType": "raw",
+      "kpiDimensions": [{"name": "Supplier", "cubeDimension": "[Supplier].[H1].[SupplierId]"}]
+    }
+  },
+  {
+    "name": "HolidayRushRequestedDueOrders",
+    "description": "Purchase orders due by the requested delivery date",
+    "type": "DeepSee",
+    "baseObject": "SupplyShipment",
+    "status": "Active",
+    "deepseeKpiSpec": {
+      "namespace": "SC", "cube": "HolidayRushSupplierDelivery",
+      "kpiMeasure": "RequestedDue", "valueType": "raw",
+      "kpiDimensions": [{"name": "Supplier", "cubeDimension": "[Supplier].[H1].[SupplierId]"}]
+    }
+  }
+]

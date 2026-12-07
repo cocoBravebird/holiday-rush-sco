@@ -1,0 +1,101 @@
+{
+  "archivedAlert": {
+    "hourlyOutdoorRelativeHumidityPct": [
+      82,
+      85
+    ],
+    "mode": "archived_forecast_replay",
+    "storedRowsAfterRepeatedReplay": 1,
+    "window": [
+      "2026-12-03T00:00:00+00:00",
+      "2026-12-03T02:00:00+00:00"
+    ]
+  },
+  "dashboard": {
+    "anonymousHttp": {
+      "dashboard": 401,
+      "overview": 401
+    },
+    "browser": {
+      "desktop": {
+        "inventoryHttp": 200,
+        "issuesRendered": true,
+        "missingLotHttp": 404,
+        "supplierRows": 6,
+        "viewport": {
+          "height": 1040,
+          "width": 1440
+        }
+      },
+      "mobile": {
+        "inventoryHttp": 200,
+        "issuesRendered": true,
+        "missingLotHttp": 404,
+        "supplierRows": 6,
+        "viewport": {
+          "height": 844,
+          "width": 390
+        }
+      }
+    },
+    "bundledInstallerSha256": "1cbe688a72bd1c54debda336256ef7577fdf6a13f09128c2ef6babf104ea5ee0",
+    "checkedAt": "2026-12-03T02:07:23+08:00",
+    "testedSourceSha256": {
+      "install_demo.py": "21462beb7efabc171f8e6c141a57932c9a49932fb1b3c962ddebcac171bcb491",
+      "iris/HolidayRush.NextLotREST.cls": "49bb14a42439b72bc79dd4d72638f7019edbd40de91737f1873a42ede3c96f1d",
+      "iris/HolidayRush.WarehouseDashboard.cls": "c919f6da5d64da27db34ccb5fd1821168b73608a406526e188ad111b91691cab",
+      "iris/warehouse_dashboard.html": "260242aa71854fa543886381d1e5ab4b8753c2d34650ea6892b799b34511dd5d"
+    }
+  },
+  "datasetCommit": "90f15b90705043aab2cd79092db925acc3604a62",
+  "image": "containers.intersystems.com/intersystems/supplychainorchestrator-community@sha256:b3f81d4a530251b9ed937125599b5f9c1fbde8f9b965b1a9f2098ec1febf6197",
+  "inventory": {
+    "boundaryRows": 6,
+    "example": {
+      "asOf": "2026-12-11",
+      "expiresAt": "2027-01-02 16:48:00",
+      "location": "LOC-WARE-001",
+      "lotId": "1c9129bd-4003-4e36-a232-46e49e7400e1",
+      "quantity": 1560,
+      "sku": "PART002",
+      "unit": "Each"
+    },
+    "httpCases": 12,
+    "sampleRows": 120
+  },
+  "scope": "Selected observations from earlier isolated native and browser runs. The installer hash identifies the previously tested revision.",
+  "supplier": {
+    "nativeKpis": [
+      "HolidayRushCommittedOnTimePercent",
+      "HolidayRushRequestedOnTimePercent",
+      "HolidayRushCommittedDueOrders",
+      "HolidayRushRequestedDueOrders"
+    ],
+    "snapshotDate": "2026-12-11",
+    "splitDelivery": {
+      "actualCompleteAt": "2026-11-29 09:00:00",
+      "calendarDaysLate": 6,
+      "matchesIndependentCsv": true,
+      "orderId": "00812bea-05f0-48c2-ab26-5ac8e4ee4bcf",
+      "orderLineId": "00812bea-05f0-48c2-ab26-5ac8e4ee4bcf-10",
+      "orderedQuantity": "100",
+      "receivedQuantity": "100"
+    },
+    "totals": {
+      "committed": {
+        "dateUnavailable": 150,
+        "due": 1277,
+        "incomplete": 27,
+        "late": 578,
+        "onTime": 672
+      },
+      "requested": {
+        "dateUnavailable": 0,
+        "due": 1267,
+        "incomplete": 32,
+        "late": 229,
+        "onTime": 1006
+      }
+    }
+  }
+}

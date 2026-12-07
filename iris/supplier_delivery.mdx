@@ -1,0 +1,6 @@
+SELECT {
+  [Measures].[CommittedDue], [Measures].[CommittedOnTime], [Measures].[CommittedOnTimePct],
+  [Measures].[RequestedDue], [Measures].[RequestedOnTime], [Measures].[RequestedOnTimePct]
+} ON COLUMNS,
+NON EMPTY [Supplier].[H1].[SupplierId].Members ON ROWS
+FROM [HolidayRushSupplierDelivery]

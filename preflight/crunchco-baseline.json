@@ -1,0 +1,1273 @@
+{
+  "boundary_checks": {
+    "synthetic_fefo": "Day 21 at 23:59:59 is excluded; day 22 at midnight qualifies. Exact expiry ties with equal or different quantities resolve by ID; zero, negative and different SKU/location rows are rejected.",
+    "synthetic_fefo_sorted_ids": [
+      "day22-a",
+      "day22-b",
+      "day22-c"
+    ],
+    "synthetic_split_receipt": "3 of 5 units on Dec 10 stays open; another 2 on Dec 11 completes on Dec 11."
+  },
+  "clock": "Scenario snapshot through the end of its calendar day. CSV dates have no timezone. The sample's planning horizon does not bound lot expirations.",
+  "csv_files": 17,
+  "csv_rows": 30938,
+  "dimension_and_parent_orphans": {
+    "BOM.ItemId -> products": 0,
+    "BOM.ProductId -> products": 0,
+    "customers.PrimaryLocation -> locations": 0,
+    "demandPlan.Location -> locations": 0,
+    "demandPlan.Product -> products": 0,
+    "inventoryThresholds.LocationId -> locations": 0,
+    "inventoryThresholds.ProductId -> products": 0,
+    "productInventory.LocationId -> locations": 0,
+    "productInventory.ProductId -> products": 0,
+    "purchaseOrderLines.OrderId -> purchaseOrders": 0,
+    "purchaseOrderLines.ProductId -> products": 0,
+    "purchaseOrders.ShipTo -> locations": 0,
+    "purchaseOrders.SupplierId -> suppliers": 0,
+    "salesOrderLines.OrderId -> salesOrders": 0,
+    "salesOrderLines.ProductId -> products": 0,
+    "salesOrders.CustomerId -> customers": 0,
+    "salesOrders.ShipTo -> locations": 0,
+    "salesShipmentLines.OrderId -> salesOrders": 0,
+    "salesShipmentLines.OrderLineId -> salesOrderLines": 0,
+    "salesShipmentLines.ProductId -> products": 0,
+    "salesShipmentLines.ShipmentId -> salesShipments": 0,
+    "salesShipments.CarrierID -> carriers": 0,
+    "salesShipments.CustomerId -> customers": 0,
+    "salesShipments.DestinationId -> locations": 0,
+    "salesShipments.OriginId -> locations": 0,
+    "suppliers.PrimaryLocation -> locations": 0,
+    "supplyShipmentLines.OrderId -> purchaseOrders": 0,
+    "supplyShipmentLines.OrderLineId -> purchaseOrderLines": 0,
+    "supplyShipmentLines.ProductId -> products": 0,
+    "supplyShipmentLines.ShipmentId -> supplyShipments": 0,
+    "supplyShipments.CarrierID -> carriers": 0,
+    "supplyShipments.DestinationId -> locations": 0,
+    "supplyShipments.OriginId -> locations": 0,
+    "supplyShipments.SupplierId -> suppliers": 0
+  },
+  "fefo": {
+    "bands": {
+      "eligible": {
+        "lots": 57,
+        "quantity_by_uom": {
+          "Each": 53123
+        }
+      },
+      "expired_or_expires_today": {
+        "lots": 8,
+        "quantity_by_uom": {
+          "Each": 5091
+        }
+      },
+      "missing_expiry": {
+        "lots": 0,
+        "quantity_by_uom": {}
+      },
+      "nonpositive": {
+        "lots": 1,
+        "quantity_by_uom": {
+          "Each": 0
+        }
+      },
+      "unknown_sku_or_inactive_location": {
+        "lots": 0,
+        "quantity_by_uom": {}
+      },
+      "within_21_days": {
+        "lots": 54,
+        "quantity_by_uom": {
+          "Each": 64569
+        }
+      }
+    },
+    "by_sku_location": [
+      {
+        "eligible_lots": 7,
+        "eligible_quantity_by_uom": {
+          "Each": 70
+        },
+        "location": "LOC-WARE-001",
+        "next_lot": {
+          "ExpirationDate": "2028-01-14 14:42:00",
+          "LocationId": "LOC-WARE-001",
+          "ProductId": "PART001",
+          "Quantity": 10,
+          "UoM": "Each",
+          "id": "179458b8-4e8d-4c9a-9d5d-e45fe68c8012"
+        },
+        "sku": "PART001"
+      },
+      {
+        "eligible_lots": 3,
+        "eligible_quantity_by_uom": {
+          "Each": 3970
+        },
+        "location": "LOC-WARE-001",
+        "next_lot": {
+          "ExpirationDate": "2027-01-02 16:48:00",
+          "LocationId": "LOC-WARE-001",
+          "ProductId": "PART002",
+          "Quantity": 1560,
+          "UoM": "Each",
+          "id": "1c9129bd-4003-4e36-a232-46e49e7400e1"
+        },
+        "sku": "PART002"
+      },
+      {
+        "eligible_lots": 3,
+        "eligible_quantity_by_uom": {
+          "Each": 9400
+        },
+        "location": "LOC-WARE-001",
+        "next_lot": {
+          "ExpirationDate": "2027-01-11 14:26:00",
+          "LocationId": "LOC-WARE-001",
+          "ProductId": "PART003",
+          "Quantity": 2960,
+          "UoM": "Each",
+          "id": "111f92ef-a269-4ef6-8e60-475015b0d418"
+        },
+        "sku": "PART003"
+      },
+      {
+        "eligible_lots": 4,
+        "eligible_quantity_by_uom": {
+          "Each": 233
+        },
+        "location": "LOC-WARE-001",
+        "next_lot": {
+          "ExpirationDate": "2027-01-04 16:46:00",
+          "LocationId": "LOC-WARE-001",
+          "ProductId": "PART004",
+          "Quantity": 93,
+          "UoM": "Each",
+          "id": "7c6c1fec-05e8-4c04-864c-c1be8d6d942e"
+        },
+        "sku": "PART004"
+      },
+      {
+        "eligible_lots": 3,
+        "eligible_quantity_by_uom": {
+          "Each": 480
+        },
+        "location": "LOC-WARE-001",
+        "next_lot": {
+          "ExpirationDate": "2027-01-09 08:13:00",
+          "LocationId": "LOC-WARE-001",
+          "ProductId": "PART005",
+          "Quantity": 210,
+          "UoM": "Each",
+          "id": "efc9a110-86dc-4a39-a477-10e2a92ae18d"
+        },
+        "sku": "PART005"
+      },
+      {
+        "eligible_lots": 5,
+        "eligible_quantity_by_uom": {
+          "Each": 2670
+        },
+        "location": "LOC-WARE-001",
+        "next_lot": {
+          "ExpirationDate": "2027-01-10 12:46:00",
+          "LocationId": "LOC-WARE-001",
+          "ProductId": "PART006",
+          "Quantity": 250,
+          "UoM": "Each",
+          "id": "ff7cdb7c-2da2-42eb-978b-c5a4f0ccee74"
+        },
+        "sku": "PART006"
+      },
+      {
+        "eligible_lots": 4,
+        "eligible_quantity_by_uom": {
+          "Each": 11568
+        },
+        "location": "LOC-WARE-001",
+        "next_lot": {
+          "ExpirationDate": "2027-01-11 11:01:00",
+          "LocationId": "LOC-WARE-001",
+          "ProductId": "PART007",
+          "Quantity": 1880,
+          "UoM": "Each",
+          "id": "0ffff886-2f11-440c-838c-7936e1f4c0b0"
+        },
+        "sku": "PART007"
+      },
+      {
+        "eligible_lots": 5,
+        "eligible_quantity_by_uom": {
+          "Each": 380
+        },
+        "location": "LOC-WARE-001",
+        "next_lot": {
+          "ExpirationDate": "2027-01-11 09:28:00",
+          "LocationId": "LOC-WARE-001",
+          "ProductId": "PART008",
+          "Quantity": 60,
+          "UoM": "Each",
+          "id": "992db0b1-e51d-49d3-8538-01541d1e12ad"
+        },
+        "sku": "PART008"
+      },
+      {
+        "eligible_lots": 2,
+        "eligible_quantity_by_uom": {
+          "Each": 1762
+        },
+        "location": "LOC-WARE-001",
+        "next_lot": {
+          "ExpirationDate": "2027-01-24 11:05:00",
+          "LocationId": "LOC-WARE-001",
+          "ProductId": "PART009",
+          "Quantity": 300,
+          "UoM": "Each",
+          "id": "51ca52a8-a489-4d56-87fe-01083852c8cb"
+        },
+        "sku": "PART009"
+      },
+      {
+        "eligible_lots": 3,
+        "eligible_quantity_by_uom": {
+          "Each": 2934
+        },
+        "location": "LOC-WARE-001",
+        "next_lot": {
+          "ExpirationDate": "2027-01-03 11:24:00",
+          "LocationId": "LOC-WARE-001",
+          "ProductId": "PART010",
+          "Quantity": 1804,
+          "UoM": "Each",
+          "id": "6742eed0-28ce-41d8-9e13-4f691b079fe2"
+        },
+        "sku": "PART010"
+      },
+      {
+        "eligible_lots": 3,
+        "eligible_quantity_by_uom": {
+          "Each": 860
+        },
+        "location": "LOC-WARE-001",
+        "next_lot": {
+          "ExpirationDate": "2027-01-06 09:51:00",
+          "LocationId": "LOC-WARE-001",
+          "ProductId": "PART011",
+          "Quantity": 190,
+          "UoM": "Each",
+          "id": "d7fe2bac-d18e-4feb-a9cf-f26c2849e6ab"
+        },
+        "sku": "PART011"
+      },
+      {
+        "eligible_lots": 4,
+        "eligible_quantity_by_uom": {
+          "Each": 3947
+        },
+        "location": "LOC-WARE-001",
+        "next_lot": {
+          "ExpirationDate": "2027-01-05 09:44:00",
+          "LocationId": "LOC-WARE-001",
+          "ProductId": "PART012",
+          "Quantity": 810,
+          "UoM": "Each",
+          "id": "8cd72e81-7c4b-453c-bb15-e2a4f21740c0"
+        },
+        "sku": "PART012"
+      },
+      {
+        "eligible_lots": 3,
+        "eligible_quantity_by_uom": {
+          "Each": 2040
+        },
+        "location": "LOC-WARE-001",
+        "next_lot": {
+          "ExpirationDate": "2027-01-11 13:30:00",
+          "LocationId": "LOC-WARE-001",
+          "ProductId": "PART013",
+          "Quantity": 360,
+          "UoM": "Each",
+          "id": "6d9a80a5-f2c8-484d-b9bd-c040b7e480ee"
+        },
+        "sku": "PART013"
+      },
+      {
+        "eligible_lots": 2,
+        "eligible_quantity_by_uom": {
+          "Each": 1960
+        },
+        "location": "LOC-WARE-001",
+        "next_lot": {
+          "ExpirationDate": "2027-01-27 13:15:00",
+          "LocationId": "LOC-WARE-001",
+          "ProductId": "PART014",
+          "Quantity": 950,
+          "UoM": "Each",
+          "id": "05889868-3f55-44bb-983c-ad194380f269"
+        },
+        "sku": "PART014"
+      },
+      {
+        "eligible_lots": 4,
+        "eligible_quantity_by_uom": {
+          "Each": 8559
+        },
+        "location": "LOC-WARE-001",
+        "next_lot": {
+          "ExpirationDate": "2027-01-11 16:17:00",
+          "LocationId": "LOC-WARE-001",
+          "ProductId": "PART015",
+          "Quantity": 1650,
+          "UoM": "Each",
+          "id": "263260df-84be-437a-b740-1f8270d31c72"
+        },
+        "sku": "PART015"
+      },
+      {
+        "eligible_lots": 2,
+        "eligible_quantity_by_uom": {
+          "Each": 2290
+        },
+        "location": "LOC-WARE-001",
+        "next_lot": {
+          "ExpirationDate": "2027-01-25 15:42:00",
+          "LocationId": "LOC-WARE-001",
+          "ProductId": "PART016",
+          "Quantity": 1280,
+          "UoM": "Each",
+          "id": "19c886cf-d4f4-49d1-9bdd-8bd3ce62d085"
+        },
+        "sku": "PART016"
+      }
+    ],
+    "first_eligible_day": "2027-01-02",
+    "last_excluded_day": "2027-01-01",
+    "observed_cutoff_lots": {
+      "T+21": [
+        {
+          "ExpirationDate": "2027-01-01 13:11:00",
+          "LocationId": "LOC-WARE-001",
+          "ProductId": "PART007",
+          "Quantity": 2900,
+          "UoM": "Each",
+          "id": "9127f772-062b-4f2c-a565-ae0f5d76edcf"
+        },
+        {
+          "ExpirationDate": "2027-01-01 08:47:00",
+          "LocationId": "LOC-WARE-001",
+          "ProductId": "PART011",
+          "Quantity": 410,
+          "UoM": "Each",
+          "id": "d087019c-c6c4-44d6-816a-ec3ab223000a"
+        },
+        {
+          "ExpirationDate": "2027-01-01 11:05:00",
+          "LocationId": "LOC-WARE-001",
+          "ProductId": "PART004",
+          "Quantity": 70,
+          "UoM": "Each",
+          "id": "d205327a-20e4-4eb7-a7a7-1fb601614e7a"
+        }
+      ],
+      "T+22": [
+        {
+          "ExpirationDate": "2027-01-02 16:48:00",
+          "LocationId": "LOC-WARE-001",
+          "ProductId": "PART002",
+          "Quantity": 1560,
+          "UoM": "Each",
+          "id": "1c9129bd-4003-4e36-a232-46e49e7400e1"
+        }
+      ]
+    },
+    "observed_first_two_same_expiry_day": [
+      [
+        {
+          "ExpirationDate": "2027-01-10 12:46:00",
+          "LocationId": "LOC-WARE-001",
+          "ProductId": "PART006",
+          "Quantity": 250,
+          "UoM": "Each",
+          "id": "ff7cdb7c-2da2-42eb-978b-c5a4f0ccee74"
+        },
+        {
+          "ExpirationDate": "2027-01-10 12:48:00",
+          "LocationId": "LOC-WARE-001",
+          "ProductId": "PART006",
+          "Quantity": 790,
+          "UoM": "Each",
+          "id": "4a296906-5ded-4741-a11e-22ee9936ac39"
+        }
+      ]
+    ],
+    "on_hand_total_by_uom": {
+      "Each": 122783
+    },
+    "quantity_scope": "Quantity is sample on-hand stock. The CSV has no reservation or physical lot number fields. Returning the next lot does not allocate an order.",
+    "repeated_inventory_threshold_sku_location_keys": 0,
+    "rule": "Per SKU and active location, positive quantity only. Expiration calendar day must be strictly after snapshot + 21 days. Sort by full expiry timestamp then inventory ID ascending."
+  },
+  "files": {
+    "BOM.csv": {
+      "columns": [
+        "bomid",
+        "ProductId",
+        "ItemId",
+        "Parent Item Id",
+        "Quantity",
+        "Unit of Measure",
+        "Is Alternate",
+        "SubstituteFor"
+      ],
+      "dates": {},
+      "key": "bomid",
+      "rows": 39,
+      "sha256": "840d398e22e3787031881cc6ba788cf7108c64499f54f41ca6bff1e911a77c16",
+      "unique_keys": 39
+    },
+    "carriers.csv": {
+      "columns": [
+        "ID",
+        "Name",
+        "Type",
+        "Status"
+      ],
+      "dates": {},
+      "key": "ID",
+      "rows": 3,
+      "sha256": "d695064972435872dfd46cdd3e29888eba22b99d1dc3c247952b970f65859d34",
+      "unique_keys": 3
+    },
+    "customers.csv": {
+      "columns": [
+        "ID",
+        "Name",
+        "Type",
+        "Status",
+        "PrimaryLocation"
+      ],
+      "dates": {},
+      "key": "ID",
+      "rows": 10,
+      "sha256": "b81852662e326fd924b3231fe566041f185a6e4264d051e755691530128526f3",
+      "unique_keys": 10
+    },
+    "demandPlan.csv": {
+      "columns": [
+        "ID",
+        "Product",
+        "Location",
+        "StartDate",
+        "PeriodLength",
+        "Quantity",
+        "QuantityUOM"
+      ],
+      "dates": {
+        "StartDate": {
+          "after_2027_01_31": 0,
+          "after_snapshot": 33,
+          "before_2026_11_20": 0,
+          "blank": 0,
+          "max": "2027-01-27 09:00:00",
+          "min": "2026-12-07 09:00:00",
+          "on_snapshot_day": 0
+        }
+      },
+      "key": "ID",
+      "rows": 38,
+      "sha256": "a2dba63922291d3984ebfdd737bc74f3830248ce4d3fb9bd367d3c8c4fcd95d3",
+      "unique_keys": 38
+    },
+    "inventoryThresholds.csv": {
+      "columns": [
+        "id",
+        "LocationId",
+        "ProductId",
+        "UpperThreshold",
+        "LowerThreshold"
+      ],
+      "dates": {},
+      "key": "id",
+      "rows": 24,
+      "sha256": "43ce0abefbb8a17e045eb98ae79722fa1f2767dc8fde9300d0399d1c90497047",
+      "unique_keys": 24
+    },
+    "locations.csv": {
+      "columns": [
+        "ID",
+        "Name",
+        "Type",
+        "Status",
+        "Street",
+        "City",
+        "State",
+        "Country",
+        "Zip",
+        "Coordinates"
+      ],
+      "dates": {},
+      "key": "ID",
+      "rows": 17,
+      "sha256": "d11d1ab784af399a3680ebda2fd6a6583256a9888f6579a7f300c7bbad6e6b45",
+      "unique_keys": 17
+    },
+    "productInventory.csv": {
+      "columns": [
+        "id",
+        "LocationId",
+        "ProductId",
+        "Quantity",
+        "UoM",
+        "ExpirationDate"
+      ],
+      "dates": {
+        "ExpirationDate": {
+          "after_2027_01_31": 8,
+          "after_snapshot": 112,
+          "before_2026_11_20": 0,
+          "blank": 0,
+          "max": "2028-12-05 11:13:00",
+          "min": "2026-11-21 12:01:00",
+          "on_snapshot_day": 0
+        }
+      },
+      "key": "id",
+      "rows": 120,
+      "sha256": "18791bc28acfb60d9817953a66834a31b1417be0d794702c0a09ca5274315104",
+      "unique_keys": 120
+    },
+    "products.csv": {
+      "columns": [
+        "ID",
+        "Name",
+        "Type",
+        "Brand",
+        "Category",
+        "Family",
+        "ImageUrl"
+      ],
+      "dates": {},
+      "key": "ID",
+      "rows": 24,
+      "sha256": "f94d761d56e7a3d0efee4edc5bdb36565413592c5e1f941d370077978b98de52",
+      "unique_keys": 24
+    },
+    "purchaseOrderLines.csv": {
+      "columns": [
+        "ID",
+        "OrderId",
+        "lineNumber",
+        "ProductId",
+        "Quantity",
+        "UoM",
+        "Status",
+        "Value",
+        "Currency"
+      ],
+      "dates": {},
+      "key": "ID",
+      "rows": 2974,
+      "sha256": "7a3a2ff748127ff2f2e4744740a2c31e927806a5fd913aa55aa6a8753246de08",
+      "unique_keys": 2974
+    },
+    "purchaseOrders.csv": {
+      "columns": [
+        "ID",
+        "SupplierId",
+        "Status",
+        "PlacedDate",
+        "ShipTo",
+        "OrderValue",
+        "ValueCurrency",
+        "RequestShipDate",
+        "RequestedDeliveryDate"
+      ],
+      "dates": {
+        "PlacedDate": {
+          "after_2027_01_31": 0,
+          "after_snapshot": 0,
+          "before_2026_11_20": 0,
+          "blank": 0,
+          "max": "2026-12-11",
+          "min": "2026-11-20",
+          "on_snapshot_day": 35
+        },
+        "RequestShipDate": {
+          "after_2027_01_31": 0,
+          "after_snapshot": 165,
+          "before_2026_11_20": 0,
+          "blank": 0,
+          "max": "2027-01-30",
+          "min": "2026-11-21",
+          "on_snapshot_day": 12
+        },
+        "RequestedDeliveryDate": {
+          "after_2027_01_31": 0,
+          "after_snapshot": 243,
+          "before_2026_11_20": 0,
+          "blank": 0,
+          "max": "2027-01-31",
+          "min": "2026-11-21",
+          "on_snapshot_day": 26
+        }
+      },
+      "key": "ID",
+      "rows": 1510,
+      "sha256": "86835e24850b17af4c3d89dbeb044234d479276cff82198ef716b465b89788a3",
+      "unique_keys": 1510
+    },
+    "salesOrderLines.csv": {
+      "columns": [
+        "ID",
+        "OrderId",
+        "lineNumber",
+        "ProductId",
+        "Quantity",
+        "UoM",
+        "Status",
+        "Value",
+        "Currency"
+      ],
+      "dates": {},
+      "key": "ID",
+      "rows": 7161,
+      "sha256": "3f3366b587f2eb19a53517fe208662f3e0b62023d812f618ec6ce438ece23496",
+      "unique_keys": 7161
+    },
+    "salesOrders.csv": {
+      "columns": [
+        "ID",
+        "CustomerId",
+        "Status",
+        "Type",
+        "PlacedDate",
+        "ShipTo",
+        "OrderValue",
+        "ValueCurrency",
+        "RequestShipDate",
+        "RequestedDeliveryDate",
+        "CommittedShipDate",
+        "CommittedDeliveryDate"
+      ],
+      "dates": {
+        "CommittedDeliveryDate": {
+          "after_2027_01_31": 0,
+          "after_snapshot": 558,
+          "before_2026_11_20": 0,
+          "blank": 0,
+          "max": "2027-01-31",
+          "min": "2026-11-22",
+          "on_snapshot_day": 23
+        },
+        "CommittedShipDate": {
+          "after_2027_01_31": 0,
+          "after_snapshot": 432,
+          "before_2026_11_20": 0,
+          "blank": 0,
+          "max": "2027-01-25",
+          "min": "2026-11-21",
+          "on_snapshot_day": 25
+        },
+        "PlacedDate": {
+          "after_2027_01_31": 0,
+          "after_snapshot": 0,
+          "before_2026_11_20": 0,
+          "blank": 0,
+          "max": "2026-12-11",
+          "min": "2026-11-20",
+          "on_snapshot_day": 82
+        },
+        "RequestShipDate": {
+          "after_2027_01_31": 0,
+          "after_snapshot": 407,
+          "before_2026_11_20": 0,
+          "blank": 0,
+          "max": "2027-01-25",
+          "min": "2026-11-21",
+          "on_snapshot_day": 29
+        },
+        "RequestedDeliveryDate": {
+          "after_2027_01_31": 0,
+          "after_snapshot": 567,
+          "before_2026_11_20": 0,
+          "blank": 0,
+          "max": "2027-01-30",
+          "min": "2026-11-23",
+          "on_snapshot_day": 12
+        }
+      },
+      "key": "ID",
+      "rows": 3620,
+      "sha256": "c69f348703a51cf5eddb7a8397734d513f77bf786a12e9806473c65badaad0f1",
+      "unique_keys": 3620
+    },
+    "salesShipmentLines.csv": {
+      "columns": [
+        "ID",
+        "ShipmentId",
+        "lineNumber",
+        "OrderLineId",
+        "OrderId",
+        "OrderLineNumber",
+        "ProductId",
+        "Quantity",
+        "UoM"
+      ],
+      "dates": {},
+      "key": "ID",
+      "rows": 6625,
+      "sha256": "77244e2237fb9b971f25c6221fa4e8ae69796a2efd84e772ec76907fd8731c53",
+      "unique_keys": 6625
+    },
+    "salesShipments.csv": {
+      "columns": [
+        "ID",
+        "CustomerId",
+        "Status",
+        "CarrierID",
+        "OriginId",
+        "DestinationId",
+        "ShipDate",
+        "ETA",
+        "DeliveryDate",
+        "RequestedDeliveryDate",
+        "CommittedDeliveryDate",
+        "TransportMode",
+        "LatestCoordinate"
+      ],
+      "dates": {
+        "CommittedDeliveryDate": {
+          "after_2027_01_31": 0,
+          "after_snapshot": 161,
+          "before_2026_11_20": 0,
+          "blank": 0,
+          "max": "2026-12-21 09:00:00",
+          "min": "2026-11-22 09:00:00",
+          "on_snapshot_day": 22
+        },
+        "DeliveryDate": {
+          "after_2027_01_31": 0,
+          "after_snapshot": 0,
+          "before_2026_11_20": 0,
+          "blank": 270,
+          "max": "2026-12-09 09:00:00",
+          "min": "2026-11-20 09:00:00",
+          "on_snapshot_day": 0
+        },
+        "ETA": {
+          "after_2027_01_31": 0,
+          "after_snapshot": 113,
+          "before_2026_11_20": 0,
+          "blank": 0,
+          "max": "2026-12-16 09:00:00",
+          "min": "2026-11-21 09:00:00",
+          "on_snapshot_day": 31
+        },
+        "RequestedDeliveryDate": {
+          "after_2027_01_31": 0,
+          "after_snapshot": 171,
+          "before_2026_11_20": 0,
+          "blank": 0,
+          "max": "2026-12-19 09:00:00",
+          "min": "2026-11-23 09:00:00",
+          "on_snapshot_day": 10
+        },
+        "ShipDate": {
+          "after_2027_01_31": 0,
+          "after_snapshot": 0,
+          "before_2026_11_20": 0,
+          "blank": 0,
+          "max": "2026-12-11 09:00:00",
+          "min": "2026-11-20 09:00:00",
+          "on_snapshot_day": 49
+        }
+      },
+      "key": "ID",
+      "rows": 4204,
+      "sha256": "36029ccddf1173d4a2b91f51c79fbbd0cdad23180e7912ed8c4f27e4f24dc705",
+      "unique_keys": 4204
+    },
+    "suppliers.csv": {
+      "columns": [
+        "ID",
+        "Name",
+        "Type",
+        "Status",
+        "PrimaryLocation"
+      ],
+      "dates": {},
+      "key": "ID",
+      "rows": 6,
+      "sha256": "dcda6dc4e0ec31760853ec4651e1a1b28d5cb7ed8fd6bd1bbfe87755a12d7db9",
+      "unique_keys": 6
+    },
+    "supplyShipmentLines.csv": {
+      "columns": [
+        "ID",
+        "ShipmentId",
+        "lineNumber",
+        "OrderLineId",
+        "OrderId",
+        "OrderLineNumber",
+        "ProductId",
+        "Quantity",
+        "UoM"
+      ],
+      "dates": {},
+      "key": "ID",
+      "rows": 2786,
+      "sha256": "74df38c647adc75e397775025e56079981e613de021ce441bb2d8fe25ae28967",
+      "unique_keys": 2786
+    },
+    "supplyShipments.csv": {
+      "columns": [
+        "ID",
+        "SupplierId",
+        "Status",
+        "CarrierID",
+        "OriginId",
+        "DestinationId",
+        "ShipDate",
+        "ETA",
+        "DeliveryDate",
+        "RequestedDeliveryDate",
+        "CommittedDeliveryDate",
+        "TransportMode",
+        "LatestCoordinate"
+      ],
+      "dates": {
+        "CommittedDeliveryDate": {
+          "after_2027_01_31": 0,
+          "after_snapshot": 83,
+          "before_2026_11_20": 0,
+          "blank": 0,
+          "max": "2026-12-21 09:00:00",
+          "min": "2026-11-22 09:00:00",
+          "on_snapshot_day": 9
+        },
+        "DeliveryDate": {
+          "after_2027_01_31": 0,
+          "after_snapshot": 0,
+          "before_2026_11_20": 0,
+          "blank": 110,
+          "max": "2026-12-11 09:00:00",
+          "min": "2026-11-20 09:00:00",
+          "on_snapshot_day": 10
+        },
+        "ETA": {
+          "after_2027_01_31": 0,
+          "after_snapshot": 54,
+          "before_2026_11_20": 0,
+          "blank": 0,
+          "max": "2026-12-19 09:00:00",
+          "min": "2026-11-21 09:00:00",
+          "on_snapshot_day": 9
+        },
+        "RequestedDeliveryDate": {
+          "after_2027_01_31": 0,
+          "after_snapshot": 101,
+          "before_2026_11_20": 0,
+          "blank": 0,
+          "max": "2026-12-20 09:00:00",
+          "min": "2026-11-21 09:00:00",
+          "on_snapshot_day": 33
+        },
+        "ShipDate": {
+          "after_2027_01_31": 0,
+          "after_snapshot": 0,
+          "before_2026_11_20": 0,
+          "blank": 0,
+          "max": "2026-12-11 09:00:00",
+          "min": "2026-11-20 09:00:00",
+          "on_snapshot_day": 23
+        }
+      },
+      "key": "ID",
+      "rows": 1777,
+      "sha256": "e36b47be75ba9384c4f289753d9b31daa949ffcf823e5a4809be90283b7cdf88",
+      "unique_keys": 1777
+    }
+  },
+  "humidity": {
+    "forecasts": "kind=outdoor_forecast, issued_at_utc and valid_from_utc/valid_to_utc and source link required. Issue and availability times gate the forecast. A forecast's valid time does not make it a historical observation.",
+    "next_validation": "Use the isolated test clock for reproducible issues; validate live alerts independently with source, observation or forecast age, a configurable threshold and duplicate suppression. Measured indoor humidity requires a separate indoor sensor feed.",
+    "observations": "kind=outdoor_observation, observed_at_utc and source link required. Observed time cannot be later than the evaluation time. Outdoor station data is a proxy for exposure.",
+    "replay": "run_mode=replay, kind=synthetic_fixture for deterministic local tests. A replay of archived observations keeps their observation provenance. Replay cannot create a live issue.",
+    "sample_weather_fields": [],
+    "shared_input": [
+      "location_id",
+      "run_mode",
+      "kind",
+      "source_id",
+      "source_record_id",
+      "available_at_utc",
+      "relative_humidity_pct"
+    ],
+    "units_and_clock": "Percent from 0 to 100, not a fraction. All weather timestamps carry UTC offsets. Replay may only consume an input whose recorded availability is at or before the replay clock.",
+    "warehouse": {
+      "city": "Harrisburg",
+      "country": "USA",
+      "id": "LOC-WARE-001",
+      "latitude": "40.264070",
+      "longitude": "-76.795410",
+      "state": "PA"
+    }
+  },
+  "shipment_join_audit": {
+    "sales": {
+      "checks_by_shipment_line": {
+        "ambiguous_composite_key": 0,
+        "negative_quantity": 0,
+        "orphan_order_lines": 0,
+        "orphan_orders": 0,
+        "orphan_shipments": 0,
+        "ship_day_before_placement": 0,
+        "shipment_requested_date_differs_from_order": 0,
+        "wrong_destination": 0,
+        "wrong_order_line_number": 0,
+        "wrong_order_line_owner": 0,
+        "wrong_party": 0,
+        "wrong_sku": 0,
+        "wrong_uom": 0,
+        "zero_quantity": 380
+      },
+      "delivered_without_delivery_date": 0,
+      "delivery_after_committed": 1054,
+      "delivery_after_requested": 1862,
+      "delivery_after_snapshot": 0,
+      "delivery_before_ship": 0,
+      "delivery_without_ship_date": 0,
+      "eta_due_without_delivery_date": 157,
+      "join": "ShipmentLine.ShipmentId -> shipment ID; OrderLineId -> line ID; verify order, line number, SKU, UoM, party and destination",
+      "orders_per_linked_shipment_counts": {
+        "1": 4204
+      },
+      "orders_without_linked_shipments": 400,
+      "orders_without_order_lines": 0,
+      "other_status_with_delivery_date": 0,
+      "quarantined_shipment_lines": 0,
+      "repeated_order_line_composites": 0,
+      "repeated_shipment_line_composites": 0,
+      "repeated_shipment_order_line_pairs": 0,
+      "requested_delivery_before_requested_ship": 1,
+      "ship_after_snapshot": 0,
+      "shipments_per_linked_order_counts": {
+        "1": 2236,
+        "2": 984
+      },
+      "shipments_per_linked_order_line_counts": {
+        "1": 5933,
+        "2": 346
+      },
+      "shipments_without_linked_orders": 0,
+      "status_vs_delivery_date": {
+        "Delivered": {
+          "by_snapshot": 3934
+        },
+        "Shipped": {
+          "missing": 270
+        }
+      },
+      "usable_line_links": 6625
+    },
+    "supply": {
+      "checks_by_shipment_line": {
+        "ambiguous_composite_key": 0,
+        "negative_quantity": 0,
+        "orphan_order_lines": 0,
+        "orphan_orders": 0,
+        "orphan_shipments": 0,
+        "ship_day_before_placement": 0,
+        "shipment_requested_date_differs_from_order": 0,
+        "wrong_destination": 0,
+        "wrong_order_line_number": 0,
+        "wrong_order_line_owner": 0,
+        "wrong_party": 0,
+        "wrong_sku": 0,
+        "wrong_uom": 0,
+        "zero_quantity": 0
+      },
+      "delivered_without_delivery_date": 0,
+      "delivery_after_committed": 673,
+      "delivery_after_requested": 286,
+      "delivery_after_snapshot": 0,
+      "delivery_before_ship": 0,
+      "delivery_without_ship_date": 0,
+      "eta_due_without_delivery_date": 56,
+      "join": "ShipmentLine.ShipmentId -> shipment ID; OrderLineId -> line ID; verify order, line number, SKU, UoM, party and destination",
+      "orders_per_linked_shipment_counts": {
+        "1": 1777
+      },
+      "orders_without_linked_shipments": 150,
+      "orders_without_order_lines": 0,
+      "other_status_with_delivery_date": 0,
+      "quarantined_shipment_lines": 0,
+      "repeated_order_line_composites": 0,
+      "repeated_shipment_line_composites": 0,
+      "repeated_shipment_order_line_pairs": 0,
+      "requested_delivery_before_requested_ship": 0,
+      "ship_after_snapshot": 0,
+      "shipments_per_linked_order_counts": {
+        "1": 943,
+        "2": 417
+      },
+      "shipments_per_linked_order_line_counts": {
+        "1": 2512,
+        "2": 137
+      },
+      "shipments_without_linked_orders": 0,
+      "status_vs_delivery_date": {
+        "Delivered": {
+          "by_snapshot": 1667
+        },
+        "Shipped": {
+          "missing": 110
+        }
+      },
+      "usable_line_links": 2786
+    }
+  },
+  "snapshot_day": "2026-12-11",
+  "source": {
+    "contest_scope": "December 1 administrator clarification supplied for this preflight. Cover supplier timing, FEFO and humidity. The dashboard can bring the three together.",
+    "csv_fingerprint": "d844aa788f094f08db19355d433b829aafaced0df1d0955a8a4425e4cf483611",
+    "fingerprint_recipe": "SHA-256 of sorted filename:sha256 lines, each terminated by LF.",
+    "matches_pinned_sample_bytes": true,
+    "repository": "https://github.com/isc-chlangle/sc-developer-contest-setup",
+    "source_subdirectory": "dataset",
+    "template_commit": "90f15b90705043aab2cd79092db925acc3604a62"
+  },
+  "supplier_delivery": {
+    "by_supplier": {
+      "SUP-0001": {
+        "committed": {
+          "due_late_full": 116,
+          "due_on_time_full": 120,
+          "due_on_time_pct": 50.209205,
+          "due_open_partial": 0,
+          "due_open_zero_received": 3,
+          "due_total": 239,
+          "no_verifiable_target": 22,
+          "not_due_full": 0,
+          "not_due_open": 10
+        },
+        "name": "North Pole Confections",
+        "requested": {
+          "due_late_full": 14,
+          "due_on_time_full": 219,
+          "due_on_time_pct": 92.405063,
+          "due_open_partial": 0,
+          "due_open_zero_received": 4,
+          "due_total": 237,
+          "no_verifiable_target": 0,
+          "not_due_full": 3,
+          "not_due_open": 31
+        }
+      },
+      "SUP-0002": {
+        "committed": {
+          "due_late_full": 108,
+          "due_on_time_full": 110,
+          "due_on_time_pct": 49.327354,
+          "due_open_partial": 0,
+          "due_open_zero_received": 5,
+          "due_total": 223,
+          "no_verifiable_target": 20,
+          "not_due_full": 0,
+          "not_due_open": 16
+        },
+        "name": "Golden Oven Bakery",
+        "requested": {
+          "due_late_full": 87,
+          "due_on_time_full": 128,
+          "due_on_time_pct": 57.918552,
+          "due_open_partial": 0,
+          "due_open_zero_received": 6,
+          "due_total": 221,
+          "no_verifiable_target": 0,
+          "not_due_full": 3,
+          "not_due_open": 35
+        }
+      },
+      "SUP-0003": {
+        "committed": {
+          "due_late_full": 82,
+          "due_on_time_full": 122,
+          "due_on_time_pct": 57.276995,
+          "due_open_partial": 0,
+          "due_open_zero_received": 9,
+          "due_total": 213,
+          "no_verifiable_target": 36,
+          "not_due_full": 0,
+          "not_due_open": 11
+        },
+        "name": "Cocoa Ridge Chocolatiers",
+        "requested": {
+          "due_late_full": 23,
+          "due_on_time_full": 178,
+          "due_on_time_pct": 85.167464,
+          "due_open_partial": 0,
+          "due_open_zero_received": 8,
+          "due_total": 209,
+          "no_verifiable_target": 0,
+          "not_due_full": 3,
+          "not_due_open": 48
+        }
+      },
+      "SUP-0004": {
+        "committed": {
+          "due_late_full": 83,
+          "due_on_time_full": 106,
+          "due_on_time_pct": 54.358974,
+          "due_open_partial": 0,
+          "due_open_zero_received": 6,
+          "due_total": 195,
+          "no_verifiable_target": 33,
+          "not_due_full": 0,
+          "not_due_open": 17
+        },
+        "name": "Harvest Hollow Nut Co.",
+        "requested": {
+          "due_late_full": 14,
+          "due_on_time_full": 173,
+          "due_on_time_pct": 88.717949,
+          "due_open_partial": 0,
+          "due_open_zero_received": 8,
+          "due_total": 195,
+          "no_verifiable_target": 0,
+          "not_due_full": 2,
+          "not_due_open": 48
+        }
+      },
+      "SUP-0005": {
+        "committed": {
+          "due_late_full": 96,
+          "due_on_time_full": 103,
+          "due_on_time_pct": 50.990099,
+          "due_open_partial": 0,
+          "due_open_zero_received": 3,
+          "due_total": 202,
+          "no_verifiable_target": 12,
+          "not_due_full": 0,
+          "not_due_open": 15
+        },
+        "name": "Prairie Crunch Snacks",
+        "requested": {
+          "due_late_full": 85,
+          "due_on_time_full": 111,
+          "due_on_time_pct": 55.778894,
+          "due_open_partial": 0,
+          "due_open_zero_received": 3,
+          "due_total": 199,
+          "no_verifiable_target": 0,
+          "not_due_full": 3,
+          "not_due_open": 27
+        }
+      },
+      "SUP-0006": {
+        "committed": {
+          "due_late_full": 93,
+          "due_on_time_full": 111,
+          "due_on_time_pct": 54.146341,
+          "due_open_partial": 0,
+          "due_open_zero_received": 1,
+          "due_total": 205,
+          "no_verifiable_target": 27,
+          "not_due_full": 0,
+          "not_due_open": 14
+        },
+        "name": "Ribbon & Box Packaging",
+        "requested": {
+          "due_late_full": 6,
+          "due_on_time_full": 197,
+          "due_on_time_pct": 95.631068,
+          "due_open_partial": 0,
+          "due_open_zero_received": 3,
+          "due_total": 206,
+          "no_verifiable_target": 0,
+          "not_due_full": 1,
+          "not_due_open": 39
+        }
+      }
+    },
+    "commit_sensitivity": "Use the common shipment CommittedDeliveryDate only when the already-shipped, linked headers all carry the same calendar day. This is the snapshot value, with unknown date of original commitment. Orders without a verifiable target are kept as a separate count.",
+    "committed_totals": {
+      "due_late_full": 578,
+      "due_on_time_full": 672,
+      "due_on_time_pct": 52.623336,
+      "due_open_partial": 0,
+      "due_open_zero_received": 27,
+      "due_total": 1277,
+      "no_verifiable_target": 150,
+      "not_due_full": 0,
+      "not_due_open": 83
+    },
+    "definition": "One vote per PO. Sum positive, linked Delivered quantities stamped by the snapshot against each order line. The last line to reach its ordered quantity determines completion. Due, unfinished orders count in the denominator; orders with a future target are excluded from it.",
+    "evidence_limit": "DeliveryDate plus Delivered is the strongest receipt evidence in these CSVs. ETA, ShipDate, and promised dates do not establish receipt. For operational history reconcile warehouse check-ins, original promise revisions and cancellation records.",
+    "excluded_orders_by_reason": {},
+    "line_received_vs_ordered": {
+      "exact": 2465,
+      "over": 0,
+      "partial": 0,
+      "zero": 509
+    },
+    "order_status_vs_receipts": {
+      "Closed": {
+        "full": 1250
+      },
+      "FullShip": {
+        "zero_received": 60
+      },
+      "Open": {
+        "zero_received": 150
+      },
+      "PartialShip": {
+        "zero_received": 50
+      }
+    },
+    "orders_where_first_receipt_would_hide_late_completion": 31,
+    "orders_with_commit_day_different_from_requested": 1206,
+    "orders_with_multiple_shipment_commit_days": 0,
+    "orders_with_unique_shipment_commit_day": 1360,
+    "primary_target": "PO.RequestedDeliveryDate is a requested-day proxy, measured inclusively. The PO CSV has no original supplier promise or revisions.",
+    "requested_due_order_status_vs_receipts": {
+      "Closed": {
+        "full": 1235
+      },
+      "FullShip": {
+        "zero_received": 31
+      },
+      "Open": {
+        "zero_received": 1
+      }
+    },
+    "requested_totals": {
+      "due_late_full": 229,
+      "due_on_time_full": 1006,
+      "due_on_time_pct": 79.400158,
+      "due_open_partial": 0,
+      "due_open_zero_received": 32,
+      "due_total": 1267,
+      "no_verifiable_target": 0,
+      "not_due_full": 15,
+      "not_due_open": 228
+    },
+    "scope": "POs placed 2026-11-20 through end of 2026-12-11, inclusive. Use dates as written in the CSV.",
+    "split_delivery_example": {
+      "all_lines_complete": "2026-11-28T09:00:00",
+      "first_receipt": "2026-11-25T09:00:00",
+      "order_line_ids": [
+        "021425e3-5bc0-46ce-a838-ede61ac6bbec-10",
+        "021425e3-5bc0-46ce-a838-ede61ac6bbec-20",
+        "021425e3-5bc0-46ce-a838-ede61ac6bbec-30"
+      ],
+      "purchase_order_id": "021425e3-5bc0-46ce-a838-ede61ac6bbec",
+      "requested_day": "2026-11-26",
+      "shipment_ids": [
+        "b9da0686-9d34-437e-b733-e845bac6d5d5",
+        "bc8a37a1-ee60-4e71-916a-2d856b15e89a"
+      ],
+      "supplier_id": "SUP-0002"
+    }
+  }
+}

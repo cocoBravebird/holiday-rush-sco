@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Warehouse operations | Holiday Rush</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f4f7f5;
+      --paper: #fff;
+      --ink: #18302c;
+      --muted: #49625c;
+      --line: #d6e2dc;
+      --green: #085c47;
+      --wash: #edf6f1;
+      font-family: Inter, system-ui, sans-serif;
+      font-size: 16px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; color: var(--ink); background: var(--page); line-height: 1.5; }
+    a { color: var(--green); text-underline-offset: .2em; }
+    :focus-visible { outline: 3px solid #157a66; outline-offset: 3px; }
+    .wrap { width: min(100% - 40px, 1120px); margin-inline: auto; }
+    .bar { background: var(--paper); border-bottom: 1px solid var(--line); }
+    .bar .wrap { min-height: 58px; display: flex; align-items: center; justify-content: space-between; gap: 8px 20px; flex-wrap: wrap; padding-block: 8px; }
+    .brand, nav a { font-size: .875rem; font-weight: 650; }
+    nav { display: flex; gap: 16px; flex-wrap: wrap; }
+    nav a { display: inline-flex; align-items: center; min-height: 34px; }
+    .skip { position: absolute; left: 12px; top: 8px; z-index: 1; background: var(--paper); padding: 8px; transform: translateY(-150%); }
+    .skip:focus { transform: none; }
+    main { padding-block: 28px 44px; }
+    h1, h2, p { margin: 0; }
+    h1 { font-weight: 730; font-size: clamp(1.85rem, 4vw, 2.65rem); line-height: 1.12; letter-spacing: -.035em; margin-bottom: 22px; }
+    h2 { font-size: 1.2rem; letter-spacing: -.015em; line-height: 1.2; }
+    section { scroll-margin-top: 16px; }
+    .grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 16px; margin-bottom: 16px; }
+    .panel { min-width: 0; padding: 22px; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; }
+    .hint, .message, .muted { color: var(--muted); font-size: .875rem; }
+    .hint { margin-top: 6px; }
+    .message { margin-top: 12px; }
+    .message[data-tone="error"] { color: #9b3225; }
+    form { margin-top: 16px; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; }
+    label { display: grid; min-width: 0; gap: 3px; font-size: .8125rem; font-weight: 650; }
+    input, button { min-height: 44px; border-radius: 8px; padding: 8px 10px; font: inherit; }
+    input { width: 100%; min-width: 0; border: 1px solid #a5bbb1; background: var(--paper); color: var(--ink); font-size: 1rem; }
+    button { grid-column: 1 / -1; justify-self: start; padding-inline: 16px; border: 1px solid var(--green); background: var(--green); color: #fff; font-weight: 650; cursor: pointer; }
+    button:hover { background: #074b3b; }
+    dl { display: grid; gap: 8px 14px; grid-template-columns: repeat(2,minmax(0,1fr)); margin: 12px 0 0; padding: 12px; background: var(--wash); border-radius: 8px; }
+    dl .wide { grid-column: 1 / -1; }
+    dt { color: var(--muted); font-size: .8125rem; }
+    dd { margin: 0; font-size: .9375rem; font-weight: 600; overflow-wrap: anywhere; }
+    .alerts { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; }
+    .alerts li { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; overflow-wrap: anywhere; }
+    .flag { display: inline-block; border-radius: 5px; padding: 2px 7px; margin-bottom: 4px; color: #304d45; background: var(--wash); font-size: .75rem; font-weight: 700; }
+    .flag[data-mode="archived_forecast_replay"] { color: #71531f; background: #fff3d6; }
+    .alert-window { font-size: .9375rem; }
+    table { width: 100%; table-layout: fixed; border-collapse: collapse; margin-top: 12px; text-align: left; font-size: .875rem; font-variant-numeric: tabular-nums; }
+    th, td { border-bottom: 1px solid var(--line); padding: 10px 8px; vertical-align: top; overflow-wrap: anywhere; }
+    thead th { background: var(--wash); }
+    thead th:first-child { width: 33%; }
+    td span, tbody th span, tfoot td span { display: block; }
+    tfoot { background: var(--wash); font-weight: 650; }
+    .rate { font-weight: 700; }
+    .cell-detail { color: var(--muted); font-size: .8125rem; font-weight: 400; }
+    @media (max-width: 960px) {
+      .grid { grid-template-columns: minmax(0,1fr); }
+    }
+    @media (max-width: 560px) {
+      form { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .date { grid-column: 1 / -1; }
+    }
+    @media (max-width: 460px) {
+      .wrap { width: calc(100% - 24px); }
+      main { padding-top: 22px; }
+      .panel { padding: 14px; }
+      th, td { padding: 8px 5px; }
+      thead th:first-child { width: 42%; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to warehouse operations</a>
+  <header class="bar">
+    <div class="wrap">
+      <span class="brand">Holiday Rush · Supply Chain Orchestrator</span>
+      <nav aria-label="Warehouse sections">
+        <a href="#inventory">Inventory</a><a href="#humidity">Humidity</a><a href="#suppliers">Suppliers</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap" id="main" tabindex="-1">
+    <h1>Warehouse operations</h1>
+    <div class="grid">
+      <section class="panel" id="inventory" aria-labelledby="inventory-title">
+        <h2 id="inventory-title">Next eligible lot</h2>
+        <p class="hint">Find the earliest expiry among lots with stock after the 21-day exclusion window.</p>
+        <form id="lookup" action="next-lot" method="get">
+          <label>SKU<input name="sku" value="PART002" required maxlength="64" pattern="[A-Za-z0-9][A-Za-z0-9_.\-]{0,63}"></label>
+          <label>Warehouse<input name="location" value="LOC-WARE-001" required maxlength="64" pattern="[A-Za-z0-9][A-Za-z0-9_.\-]{0,63}"></label>
+          <label class="date">Business date<input type="date" name="asOf" value="2026-12-11" required></label>
+          <button type="submit">Find next lot</button>
+        </form>
+        <p id="lot-status" class="message" role="status">Loading inventory…</p>
+        <dl id="lot-details" hidden>
+          <div><dt>Quantity</dt><dd id="lot-quantity"></dd></div>
+          <div><dt>Expires at</dt><dd id="lot-expiry"></dd></div>
+          <div class="wide"><dt>Lot ID</dt><dd id="lot-id"></dd></div>
+        </dl>
+        <noscript><p class="hint">The form opens the inventory response. Enable JavaScript to view alerts and supplier deliveries here.</p></noscript>
+      </section>
+      <section class="panel" id="humidity" aria-labelledby="humidity-title">
+        <h2 id="humidity-title">Humidity alerts</h2>
+        <p id="humidity-site" class="hint">Registered NWS outdoor forecasts</p>
+        <p id="humidity-status" class="message" role="status">Loading registered alerts…</p>
+        <ul class="alerts" id="alert-list" hidden></ul>
+      </section>
+    </div>
+    <section class="panel" id="suppliers" aria-labelledby="suppliers-title">
+      <h2 id="suppliers-title">Supplier deliveries</h2>
+      <p class="hint" id="supplier-method">On time and in full / orders due. Commitments are those recorded in the snapshot.</p>
+      <p class="message" id="supplier-status" role="status">Loading the supplier snapshot…</p>
+      <table id="supplier-table" hidden aria-describedby="supplier-method supplier-status">
+        <thead><tr><th scope="col">Supplier</th><th scope="col">Committed date</th><th scope="col">Requested date</th></tr></thead>
+        <tbody id="supplier-rows"></tbody>
+        <tfoot id="supplier-total"></tfoot>
+      </table>
+    </section>
+  </main>
+  <script>
+    'use strict';
+
+    const byId = id => document.getElementById(id);
+    const form = byId('lookup');
+    const whole = new Intl.NumberFormat('en-US', { maximumSignificantDigits: 21 });
+    const percent = new Intl.NumberFormat('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    const utc = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'UTC' });
+    let lookup;
+
+    function element(tag, value, className) {
+      const node = document.createElement(tag);
+      if (value !== undefined) node.textContent = value;
+      if (className) node.className = className;
+      return node;
+    }
+
+    function message(id, value, tone = '') {
+      const node = byId(id);
+      node.textContent = value;
+      node.dataset.tone = tone;
+    }
+
+    async function getJson(resource, params, signal) {
+      const response = await fetch(`${resource}?${params}`, {
+        signal, credentials: 'same-origin', redirect: 'error', cache: 'no-store',
+        headers: { Accept: 'application/json' }
+      });
+      const contentType = response.headers.get('content-type') || '';
+      return { response, body: contentType.includes('application/json') ? await response.json() : null };
+    }
+
+    function accessMessage(status) {
+      if (status === 401) return 'Sign in through the protected Holiday Rush page and try again.';
+      if (status === 403) return 'This account lacks warehouse read access.';
+      return '';
+    }
+
+    async function loadLot(params, signal) {
+      const details = byId('lot-details');
+      details.hidden = true;
+      message('lot-status', 'Checking inventory…');
+      try {
+        const { response, body } = await getJson('next-lot', params, signal);
+        if (signal.aborted) return;
+        if (response.status === 404 && body?.error === 'no_eligible_lot') {
+          message('lot-status', `No eligible lot for ${params.get('sku')} at ${params.get('location')} on ${params.get('asOf')}.`);
+          return;
+        }
+        if (response.status === 400) {
+          message('lot-status', 'Enter a valid SKU, warehouse and business date.', 'error');
+          return;
+        }
+        if (!response.ok || !body?.lotId || !body.expiresAt || !Number.isFinite(body.quantity) || body.quantity <= 0 ||
+            ['sku', 'location', 'asOf'].some(key => body[key] !== params.get(key))) {
+          message('lot-status', accessMessage(response.status) || 'Inventory lookup failed. Try again.', 'error');
+          return;
+        }
+        byId('lot-id').textContent = body.lotId;
+        byId('lot-expiry').textContent = body.expiresAt;
+        byId('lot-quantity').textContent = `${whole.format(body.quantity)} ${body.unit || ''}`.trim();
+        details.hidden = false;
+        message('lot-status', `Eligible lot found for ${body.sku} at ${body.location} on ${body.asOf}.`);
+      } catch {
+        if (!signal.aborted) message('lot-status', 'Inventory lookup failed. Try again.', 'error');
+      }
+    }
+
+    function metricCell(metric) {
+      const td = element('td');
+      const rate = metric.due > 0 && Number.isFinite(metric.onTimePct) ? `${percent.format(metric.onTimePct)}%` : 'Unavailable';
+      td.append(element('span', rate, 'rate'));
+      td.append(element('span', `${whole.format(metric.onTime)} / ${whole.format(metric.due)}`));
+      td.append(element('span', `${whole.format(metric.late)} late · ${whole.format(metric.incomplete)} incomplete`, 'cell-detail'));
+      if (metric.dateUnavailable) td.append(element('span', `${whole.format(metric.dateUnavailable)} missing or conflicting dates`, 'cell-detail'));
+      return td;
+    }
+
+    function supplierRow(name, id, metrics) {
+      const tr = element('tr');
+      const th = element('th', name || id);
+      th.scope = 'row';
+      if (name && id && name !== id) th.append(element('span', id, 'cell-detail'));
+      tr.append(th, metricCell(metrics.committed), metricCell(metrics.requested));
+      return tr;
+    }
+
+    function showSuppliers(data) {
+      if (data?.state === 'empty') {
+        message('supplier-status', 'No supplier delivery facts are staged. Rates are unavailable.');
+        return;
+      }
+      if (data?.state !== 'ready' || !Array.isArray(data.suppliers)) {
+        message('supplier-status', 'Supplier snapshot unavailable. Try again.', 'error');
+        return;
+      }
+      const rows = data.suppliers.map(v => supplierRow(v.name, v.supplierId, v));
+      const total = supplierRow('All suppliers', '', data.totals);
+      byId('supplier-rows').replaceChildren(...rows);
+      byId('supplier-total').replaceChildren(total);
+      byId('supplier-table').hidden = false;
+      message('supplier-status', `Snapshot ${data.snapshotDate} · Order cohort from ${data.cohortStart} · ${rows.length} suppliers`);
+    }
+
+    function forecastTime(value) {
+      if (typeof value !== 'string' || !/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?(?:Z|[+-]\d\d:\d\d)$/.test(value)) return null;
+      const time = Date.parse(value);
+      return Number.isFinite(time) ? time : null;
+    }
+
+    function alertItem(alert) {
+      const item = element('li');
+      const detail = alert.evidence || {};
+      const mode = detail.mode === 'archived_forecast_replay' ? 'Archived forecast replay' :
+        detail.mode === 'live_forecast' ? 'Live forecast at registration' : 'Forecast provenance unavailable';
+      const flag = element('span', mode, 'flag');
+      flag.dataset.mode = detail.mode || 'unknown';
+      item.append(flag);
+      const start = forecastTime(detail.startsAt), end = forecastTime(detail.endsAt);
+      const valid = detail.state === 'ready' && start !== null && end !== null && end > start;
+      item.append(element('p', valid ? `${utc.format(start)} – ${utc.format(end)} UTC` : 'Forecast window unavailable', 'alert-window'));
+      const facts = [];
+      if (valid) {
+        facts.push(detail.readingScope);
+        if (Number.isFinite(detail.peakPct)) facts.push(`Peak ${detail.peakPct}% RH`);
+        if (Number.isFinite(detail.thresholdPct)) facts.push(`Threshold ${detail.thresholdPct}% RH`);
+      }
+      if (alert.status) facts.push(`Issue ${alert.status}`);
+      if (facts.length) item.append(element('p', facts.join(' · '), 'muted'));
+      const updated = forecastTime(detail.providerUpdatedAt);
+      if (valid && updated !== null) item.append(element('p', `Forecast updated ${utc.format(updated)} UTC`, 'muted'));
+      if (alert.uid) item.append(element('p', alert.uid, 'muted'));
+      return item;
+    }
+
+    function showHumidity(data) {
+      if (data?.state === 'empty') {
+        message('humidity-status', 'No warehouse humidity alerts have been registered.');
+        return;
+      }
+      if (data?.state !== 'ready' || !Array.isArray(data.alerts)) {
+        message('humidity-status', 'Humidity alert records unavailable. Try again.', 'error');
+        return;
+      }
+      byId('alert-list').replaceChildren(...data.alerts.map(alertItem));
+      byId('alert-list').hidden = false;
+      const count = data.alerts.length;
+      message('humidity-status', count === 10 ? 'Showing the latest 10 registered alerts.' : `${count} registered ${count === 1 ? 'alert' : 'alerts'}.`);
+    }
+
+    async function loadOverview(location, signal) {
+      byId('humidity-site').textContent = `${location} · Registered NWS outdoor forecasts`;
+      byId('alert-list').hidden = true;
+      byId('supplier-table').hidden = true;
+      message('humidity-status', 'Loading registered alerts…');
+      message('supplier-status', 'Loading the supplier snapshot…');
+      try {
+        const { response, body } = await getJson('overview', new URLSearchParams({ location }), signal);
+        if (signal.aborted) return;
+        if (body?.location === location && (response.ok || response.status === 503)) {
+          showSuppliers(body.supplierDelivery);
+          showHumidity(body.humidity);
+          return;
+        }
+        const error = accessMessage(response.status) || 'Warehouse overview unavailable. Try again.';
+        message('supplier-status', error, 'error');
+        message('humidity-status', error, 'error');
+      } catch {
+        if (signal.aborted) return;
+        message('supplier-status', 'Supplier snapshot unavailable. Try again.', 'error');
+        message('humidity-status', 'Humidity alert records unavailable. Try again.', 'error');
+      }
+    }
+
+    function refresh() {
+      lookup?.abort();
+      lookup = new AbortController();
+      const params = new URLSearchParams(new FormData(form));
+      loadLot(params, lookup.signal);
+      loadOverview(params.get('location'), lookup.signal);
+    }
+
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      refresh();
+    });
+    refresh();
+  </script>
+</body>
+</html>
