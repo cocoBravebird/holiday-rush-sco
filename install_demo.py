@@ -16,12 +16,18 @@ import secrets
 import subprocess
 import sys
 import time
+from urllib.error import URLError
+from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_opener
 
 
 ROOT = Path(__file__).resolve().parent
 IMAGE = ('containers.intersystems.com/intersystems/supplychainorchestrator-community'
          '@sha256:b3f81d4a530251b9ed937125599b5f9c1fbde8f9b965b1a9f2098ec1febf6197')
 CONTAINER_ID = re.compile(r'[0-9a-f]{64}')
+FORECAST_FIXTURE = 'fixtures/nws-hourly-replay.json'
+REVIEW_FORECAST_URL = 'https://github.com/cocoBravebird/holiday-rush-sco/blob/main/' + FORECAST_FIXTURE
+DEMO_PATH = '/holiday-rush'
+SAMPLE_QUERY = 'sku=PART002&location=LOC-WARE-001&asOf=2026-12-11'
 TABLES = {
     'Location': ('locations', 'uid:ID name:Name type:Type status:Status city:City stateProvince:State country:Country coordinates:Coordinates latitude:Coordinates#0 longitude:Coordinates#1'),
     'Product': ('products', 'uid:ID name:Name type:Type productBrand:Brand productCategory:Category productFamily:Family'),
@@ -251,13 +257,38 @@ def wait_for_iris(container):
     raise RuntimeError('IRIS did not become ready in the new container')
 
 
+class NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+def verify_gateway(endpoints, reader, password):
+    authorization = base64.b64encode(f'{reader}:{password}'.encode()).decode('ascii')
+    opener = build_opener(ProxyHandler({}), NoRedirect())
+    deadline = time.monotonic() + 20
+    for route, url in endpoints.items():
+        request = Request(url, headers={'Authorization': f'Basic {authorization}'})
+        while True:
+            try:
+                with opener.open(request, timeout=3) as response:
+                    if response.status != 200:
+                        raise RuntimeError(f'Demo route {route} returned HTTP {response.status}: {url}')
+                break
+            except (URLError, TimeoutError) as error:
+                status = getattr(error, 'code', None)
+                if status in (401, 403) or time.monotonic() >= deadline:
+                    detail = f'HTTP {status}' if status is not None else type(error).__name__
+                    raise RuntimeError(f'Demo route {route} failed its authenticated check ({detail}): {url}') from None
+                time.sleep(0.5)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--dataset', type=Path, required=True)
     parser.add_argument('--name', default='holiday-rush-demo')
     parser.add_argument('--port', type=int, help='Publish the web gateway on this loopback port')
     parser.add_argument('--reader', help='Username for the dashboard and inventory API, with a password provided privately')
-    parser.add_argument('--forecast-replay', type=Path, help='Register the labeled CrunchCo warehouse alert from a saved official forecast')
+    parser.add_argument('--forecast-replay', help='Register the labeled alert from a local forecast JSON file or the official GitHub fixture link')
     args = parser.parse_args()
     if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]*', args.name):
         parser.error('--name must be a Docker container name')
@@ -266,17 +297,30 @@ def main():
     commands, counts = seed_commands(args.dataset)
     forecast = None
     if args.forecast_replay:
-        archive = json.loads(args.forecast_replay.read_bytes())
+        forecast_path = (ROOT / FORECAST_FIXTURE if args.forecast_replay == REVIEW_FORECAST_URL
+                         else Path(args.forecast_replay))
+        try:
+            archive = json.loads(forecast_path.read_bytes())
+        except (OSError, ValueError) as error:
+            parser.error(f'Unable to read forecast JSON: {error}. Use the bundled {FORECAST_FIXTURE}.')
+        if not isinstance(archive, dict):
+            parser.error('--forecast-replay expects a JSON object')
         checked_at = archive.get('checkedAt')
         if archive.get('warehouseId') != 'LOC-WARE-001' or not isinstance(checked_at, str):
             parser.error('--forecast-replay expects the normalized official forecast archive for LOC-WARE-001')
-        forecast = (args.forecast_replay.resolve(), checked_at)
+        forecast = (forecast_path.resolve(), checked_at)
     password = None
     if args.reader:
         password = os.environ.get('HOLIDAY_RUSH_READER_PASSWORD') or getpass.getpass('Demo inventory reader password: ')
         if not password:
             parser.error('The reader password must be nonempty')
     network = (['--publish', f'127.0.0.1:{args.port}:52773'] if args.port is not None else ['--network', 'none'])
+    gateway = f'http://127.0.0.1:{args.port}{DEMO_PATH}' if args.port is not None else None
+    endpoints = {} if gateway is None else {
+        'dashboard': f'{gateway}/dashboard',
+        'overview': f'{gateway}/overview',
+        'nextLotExample': f'{gateway}/next-lot?{SAMPLE_QUERY}',
+    }
     install_label = 'org.holiday-rush.install=' + secrets.token_hex(16)
     container = None
     try:
@@ -296,13 +340,15 @@ def main():
         kpis, weather = install_native_kpis(container, forecast)
         if args.reader:
             configure_reader(container, args.reader, password)
+        if endpoints:
+            verify_gateway(endpoints, args.reader, password)
     except BaseException as error:
         discard_failed_container(container, install_label, creation_uncertain=isinstance(
             error, (subprocess.TimeoutExpired, KeyboardInterrupt)))
         raise
     print(json.dumps({'container': args.name, 'namespace': 'SC', 'loadedRows': counts, 'nativeBusinessKpis': kpis,
                       'forecastReplay': weather,
-                      'gateway': f'http://127.0.0.1:{args.port}/holiday-rush' if args.port is not None else None}, indent=2))
+                      'gateway': gateway, 'verifiedEndpoints': endpoints}, indent=2))
 
 
 if __name__ == '__main__':
