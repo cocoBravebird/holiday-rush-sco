@@ -10,7 +10,11 @@ Use Python 3.10 or later and Docker. The demo runs the official SCO Community Ed
 python3 -B install_demo.py --dataset fixtures/crunchco --port 52787 --reader holiday-reader --forecast-replay fixtures/nws-hourly-replay.json
 ```
 
-Enter a password for the local demo reader at the prompt. The installer checks the fixture hashes, loads nine native SCO tables, compiles the IRIS classes, builds the supplier cube, registers four SCO business KPIs and records the labeled archive alert. It reports the loopback gateway and the verified issue ID. Open the [warehouse dashboard](http://127.0.0.1:52787/holiday-rush/dashboard) as `holiday-reader`. The reader role has read-only access to the dashboard data.
+Enter a password for the local demo reader at the prompt. The installer checks the fixture hashes, loads nine native SCO tables, compiles the IRIS classes, builds the supplier cube, registers four SCO business KPIs and records the labeled archive alert. Open the `verifiedEndpoints.dashboard` URL it prints as `holiday-reader`, using the password you just entered. With the port above, the dashboard is [http://127.0.0.1:52787/holiday-rush/dashboard](http://127.0.0.1:52787/holiday-rush/dashboard). The reader role has read-only access to the dashboard data.
+
+All three routes use the IRIS web application prefix `/holiday-rush`. The shorter addresses `/dashboard`, `/overview`, and `/next-lot` at the gateway root return 404. Use the full URLs from `verifiedEndpoints`, which the installer checks with your reader credentials before reporting success.
+
+If you copied the [GitHub link to the bundled forecast fixture](https://github.com/cocoBravebird/holiday-rush-sco/blob/main/fixtures/nws-hourly-replay.json), the installer resolves that exact link to the JSON in your checkout, so the replay still works offline.
 
 ## Try the warehouse workflow
 
