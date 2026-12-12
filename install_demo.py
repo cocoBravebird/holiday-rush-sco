@@ -16,7 +16,7 @@ import secrets
 import subprocess
 import sys
 import time
-from urllib.error import URLError
+from urllib.error import HTTPError, URLError
 from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_opener
 
 
@@ -262,11 +262,47 @@ class NoRedirect(HTTPRedirectHandler):
         return None
 
 
+def configure_browser_challenge(container):
+    # Only the bundled gateway of this new, disposable demo. IRIS still
+    # enforces authentication and the database keeps its existing permissions.
+    config = r'''
+<LocationMatch "^/holiday-rush/(dashboard|overview|next-lot)$">
+    Header always set WWW-Authenticate "Basic realm=\"Holiday Rush\"" "expr=%{REQUEST_STATUS} == 401"
+</LocationMatch>
+'''
+    docker('exec', '-i', container, 'sh', '-ec', '''
+        cd /usr/irissys/httpd
+        cat >> conf/httpd-local.conf
+        bin/httpd -d "$PWD" -f "$PWD/conf/httpd.conf" -c "Listen 52773" -t
+        bin/httpd -d "$PWD" -f "$PWD/conf/httpd.conf" -c "Listen 52773" -k graceful
+    ''', data=config)
+
+
+def verify_browser_challenge(opener, route, url):
+    deadline = time.monotonic() + 10
+    while True:
+        try:
+            with opener.open(url, timeout=3):
+                raise RuntimeError(f'Anonymous access unexpectedly succeeded for {route}')
+        except HTTPError as error:
+            with error:
+                if error.code != 401:
+                    raise RuntimeError(f'Expected HTTP 401 for {route}, got {error.code}') from None
+                if error.headers.get_all('WWW-Authenticate') == ['Basic realm="Holiday Rush"']:
+                    return
+        except (URLError, TimeoutError):
+            pass  # The graceful gateway reload may still be finishing.
+        if time.monotonic() >= deadline:
+            raise RuntimeError(f'Missing HTTP Basic browser challenge for {route}')
+        time.sleep(0.25)
+
+
 def verify_gateway(endpoints, reader, password):
     authorization = base64.b64encode(f'{reader}:{password}'.encode()).decode('ascii')
     opener = build_opener(ProxyHandler({}), NoRedirect())
     deadline = time.monotonic() + 20
     for route, url in endpoints.items():
+        verify_browser_challenge(opener, route, url)
         request = Request(url, headers={'Authorization': f'Basic {authorization}'})
         while True:
             try:
@@ -341,6 +377,7 @@ def main():
         if args.reader:
             configure_reader(container, args.reader, password)
         if endpoints:
+            configure_browser_challenge(container)
             verify_gateway(endpoints, args.reader, password)
     except BaseException as error:
         discard_failed_container(container, install_label, creation_uncertain=isinstance(
