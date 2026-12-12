@@ -230,6 +230,8 @@ def configure_reader(container, name, password):
     user_args = ','.join(quoted(v) for v in (name, 'HolidayRushRead', password, 'Holiday Rush demo reader', 'SC', '', ''))
     iris(container, [
         'set sc=##class(Security.Resources).Create("HolidayRushNextLot","Holiday Rush demo","",0)', check,
+        # Public READ so CSP can load the SC dispatch class and emit WWW-Authenticate: Basic.
+        'kill p set p("PublicPermission")="R",sc=##class(Security.Resources).Modify("%DB_SC",.p)', check,
         'set sc=##class(Security.Roles).Create("HolidayRushRead","Read dashboard and inventory","HolidayRushNextLot:U,%DB_SC:R","")', check,
         f'set sc=##class(Security.Users).Create({user_args},0,1,"")', check,
     ], namespace='%SYS', sensitive=True)
