@@ -72,3 +72,13 @@ python3 -B -m unittest discover -s preflight -p test_install_cleanup.py
 ## Contest entry
 
 Holiday Rush Supply Chain is an [InterSystems Open Exchange #50](https://openexchange.intersystems.com/contest/50) entry for the CrunchCo warehouse scenario. The workflow combines delivery performance from an IRIS Analytics Cube and SCO Business KPIs, next-expiring eligible inventory from a REST lookup, and registered outdoor humidity risks from SCO Issue Management. The dashboard is a single place for the warehouse manager to use all three.
+
+## Technology Bonus Table
+
+These claims refer to the [December 12 contest build](https://github.com/cocoBravebird/holiday-rush-sco/tree/097801689f9897a2e885ac55aad8ce96e4acddf3). The CrunchCo source CSVs are unchanged.
+
+| Bonus Title | Proof | Added |
+| --- | --- | :---: |
+| Build Your Own Dataset | The new [supplier delivery fact table](https://github.com/cocoBravebird/holiday-rush-sco/blob/097801689f9897a2e885ac55aad8ce96e4acddf3/iris/HolidayRush.SupplierDeliveryFact.cls#L3-L45) stores one row per purchase order with separate due and on-time flags for committed and requested dates. The [installer](https://github.com/cocoBravebird/holiday-rush-sco/blob/097801689f9897a2e885ac55aad8ce96e4acddf3/install_demo.py#L174-L182) populates it and builds the [cube](https://github.com/cocoBravebird/holiday-rush-sco/blob/097801689f9897a2e885ac55aad8ce96e4acddf3/iris/HolidayRush.SupplierDeliveryCube.cls#L5). The [dashboard query](https://github.com/cocoBravebird/holiday-rush-sco/blob/097801689f9897a2e885ac55aad8ce96e4acddf3/iris/HolidayRush.WarehouseDashboard.cls#L63-L76) reads this table to compare the two measures across six suppliers. | + |
+| Docker Container Usage | The Python installer [pins the SCO image](https://github.com/cocoBravebird/holiday-rush-sco/blob/097801689f9897a2e885ac55aad8ce96e4acddf3/install_demo.py#L24-L25) and [configures and starts Docker](https://github.com/cocoBravebird/holiday-rush-sco/blob/097801689f9897a2e885ac55aad8ce96e4acddf3/install_demo.py#L353-L376). Follow the [launch and inventory lookup commands](https://github.com/cocoBravebird/holiday-rush-sco/blob/097801689f9897a2e885ac55aad8ce96e4acddf3/README.md#L5-L27) to find the next eligible lot of PART002. | + |
+| Video | [Watch the warehouse demo (35 seconds)](https://github.com/cocoBravebird/holiday-rush-sco/blob/097801689f9897a2e885ac55aad8ce96e4acddf3/demo/holiday-rush-sco-demo.mp4). At 0:06 Sam looks up PART004 and finds the 93-unit lot outside the 21-day exclusion window. At 0:14 compare supplier dates, then at 0:25 check the archived outdoor humidity alert. | + |
